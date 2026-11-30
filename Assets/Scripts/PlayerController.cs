@@ -11,6 +11,12 @@ public class PlayerController : MonoBehaviour
     public BoxCollider2D bc2d;
 
     public Rigidbody2D rg2d;
+
+    public int jumpA;
+
+    public float CT;
+
+    public float CTMax;
     public enum FacingDirection
     {
         left, right
@@ -91,7 +97,7 @@ public class PlayerController : MonoBehaviour
 
         }
 
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && onGround)
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && jumpA<1)
         {
             isJumping = true;
         }
@@ -108,18 +114,51 @@ public class PlayerController : MonoBehaviour
     {
         if (!onGround)
         {
+            playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
             playerInput.y += gravity * Time.deltaTime;
+
         }
 
-        else
+
+
+
+
+        if (!onGround && jumpA < 1)
+        {
+            CT += Time.deltaTime;
+            if (CT < CTMax)
+            {
+                if (isJumping && jumpA < 1)
+                {
+                    isJumping = false;
+                    playerInput.y = jVelocity;
+                    jumpA = 1;
+
+                }
+
+            }
+
+        }
+
+        if (onGround && jumpA < 1)
+        {
+            if (isJumping)
+            {
+                isJumping = false;
+                playerInput.y = jVelocity;
+                jumpA = 1;
+            }
+
+
+        }
+
+        else if (onGround && jumpA == 1 && isWalking == true)
         {
             playerInput.y = 0;
-        }
+            jumpA = 0;
+            CT = 0;
 
-        if (isJumping)
-        {
-            isJumping = false;
-            playerInput.y = jVelocity;
+
         }
 
         MovementUpdate(playerInput);

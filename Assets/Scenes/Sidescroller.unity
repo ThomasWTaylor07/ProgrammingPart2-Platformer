@@ -1674,7 +1674,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.21807551, y: 0.008924425}
+  m_Offset: {x: -0.21807802, y: -0.30878282}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1684,7 +1684,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.3748574, y: 1.4163254}
+  m_Size: {x: 0.2804644, y: 0.79319334}
   m_EdgeRadius: 0
 --- !u!1 &2077868377
 GameObject:
@@ -4353,6 +4353,14 @@ PrefabInstance:
       propertyPath: rg2d
       value: 
       objectReference: {fileID: 1907471666}
+    - target: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
+      propertyPath: CTMax
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
+      propertyPath: termVel
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 7428298229329625348, guid: c0063abd85bf41b4faef95c439286949, type: 3}
       propertyPath: gcM.m_Bits
       value: 64
