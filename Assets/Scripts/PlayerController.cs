@@ -152,7 +152,8 @@ public class PlayerController : MonoBehaviour
 
         }
 
-        else if (onGround && jumpA == 1 && isWalking == true)
+
+    if (onGround && playerInput.y < 0)
         {
             playerInput.y = 0;
             jumpA = 0;
