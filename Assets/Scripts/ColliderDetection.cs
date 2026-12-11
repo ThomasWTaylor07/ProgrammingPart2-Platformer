@@ -3,7 +3,7 @@ using UnityEngine;
 public class ColliderDetection : MonoBehaviour
 {
 
-    public bool isGround;
+    public bool onHit;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,12 +18,12 @@ public class ColliderDetection : MonoBehaviour
 
     public void OnTriggerEnter2D(Collider2D collision)
     {
-        isGround = true;
+        onHit = false;
 
     }
 
     public void OnTriggerExit2D(Collider2D collision)
     {
-        isGround = false;
+       onHit = true;
     }
 }
