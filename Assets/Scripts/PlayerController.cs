@@ -38,6 +38,8 @@ public class PlayerController : MonoBehaviour
 
     public float jumpT;
 
+    public float jumpT2;
+
     public bool isWalking;
 
     public float apexHeight = 3f;
@@ -76,6 +78,8 @@ public class PlayerController : MonoBehaviour
 
     public float jVelocity2;
 
+    public float jVelocity3;
+
     public bool jump1;
 
     public bool jump2;
@@ -95,6 +99,7 @@ public class PlayerController : MonoBehaviour
         gravity = apexHeight * -2f / Mathf.Pow(apexTime, 2);
         jVelocity = 2 * apexHeight / apexTime;
         jVelocity2 = 2f * 2f / 1f;
+        jVelocity3 = 2f * 1.4f / 1.5f;
         termVel = -2 * jVelocity;
     }
 
@@ -199,7 +204,7 @@ public class PlayerController : MonoBehaviour
 
                     playerInput.y = jVelocity2;
                     jumpT += Time.deltaTime;
-                    if (jumpT >= 0.2)
+                    if (jumpT >= 0.4)
                     {
                         jumpA = 4;
                     }
@@ -213,6 +218,26 @@ public class PlayerController : MonoBehaviour
 
                 if(jumpA == 4 && !onGround)
                 {
+                    jumpT = 0;
+                    if(Keyboard.current.spaceKey.isPressed)
+                    {
+                        
+                        playerInput.y += jVelocity3;
+                        jumpT2 += Time.deltaTime;
+                        if (jumpT2 >= 0.2)
+                        {
+                            jumpA = 5;
+                        }
+
+
+                    }
+
+
+                    
+                }
+
+                if(jumpA == 5 && !onGround)
+                {
                     playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
                     playerInput.y += gravity * Time.deltaTime;
                 }
@@ -220,29 +245,15 @@ public class PlayerController : MonoBehaviour
         
 
 
-                else if (!isJumping && !onGround && jumpA == 3)
-                {
-                    playerInput.y += gravity * Time.deltaTime;
-
-                }
-
-
-
-                //if (isJumping && !onGround && jumpA == 4)
+                //else if (!isJumping && !onGround && jumpA == 3)
                 //{
-
-
-                //    jumpA = 5;
-
-
+                //    playerInput.y += gravity * Time.deltaTime;
 
                 //}
 
-                if (jumpA == 5)
-                {
 
-                }
 
+             
 
                 if (isDashing)
                 {
@@ -257,11 +268,7 @@ public class PlayerController : MonoBehaviour
                 {
                     if (isJumping && jumpA < 2)
                     {
-                        if (jumpA == 1)
-                        {
-                            jumpA = 2;
-
-                        }
+                        playerInput.y = jVelocity;
                       
 
 

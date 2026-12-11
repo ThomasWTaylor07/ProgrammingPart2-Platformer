@@ -233,7 +233,7 @@ Transform:
   m_GameObject: {fileID: 81221474}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.56, y: -2.47, z: 0}
+  m_LocalPosition: {x: -2.45, y: -2.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -251,12 +251,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d49560e9dd51f6147ad43ba731b05221, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  enemeyDirect: -50
+  enemeyDirect: 50
   enemyRB: {fileID: 81221476}
-  groundCheckoff: {x: 0.64, y: -0.62, z: 0}
-  gcSize: {x: -0.35, y: 0.17}
-  wallCheckoff: {x: -0.53, y: 0, z: 0}
-  wcSize: {x: 0.11, y: 0.58}
+  groundCheckoffLeft: {x: -1.06, y: -0.43, z: 0}
+  gcSizeLeft: {x: 1, y: 0.15}
+  wallCheckoffLeft: {x: -0.61, y: 0, z: 0}
+  wcSizeLeft: {x: 0.14, y: 0.86}
+  groundCheckoffRight: {x: 1.03, y: -0.43, z: 0}
+  gcSizeRight: {x: 1, y: 0.15}
+  wallCheckoffRight: {x: 0.64, y: 0, z: 0}
+  wcSizeRight: {x: 0.14, y: 0.86}
   playerCheckoff: {x: -0.01, y: 0.63, z: 0}
   pcSize: {x: 0.91, y: 0.24}
   gcM:
@@ -265,8 +269,10 @@ MonoBehaviour:
   pM:
     serializedVersion: 2
     m_Bits: 1
-  onGround: 0
-  onWall: 0
+  onLeftGround: 0
+  onLeftWall: 0
+  onRightGround: 0
+  onRightWall: 0
   cd: {fileID: 0}
   onStomp: 0
   pc: {fileID: 1907471675}
