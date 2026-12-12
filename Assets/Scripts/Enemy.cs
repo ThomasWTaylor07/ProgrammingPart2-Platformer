@@ -64,7 +64,7 @@ public class Enemy : MonoBehaviour
             enemeyDirect *= -1;
         }
 
-        else if (!onRightGround && onLeftGround)
+    if (!onRightGround && onLeftGround)
         {
             enemeyDirect *= -1;
         }

@@ -6,7 +6,6 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
 
-    //public ColliderDetection cd;
 
 
     public BoxCollider2D bc2d;
@@ -183,86 +182,61 @@ public class PlayerController : MonoBehaviour
                 playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
                 playerInput.y += gravity * Time.deltaTime;
 
-                if (isJumping && !onGround && jumpA < 4)
+                if (isJumping && jumpA < 4)
                 {
-                   
-                    if (jumpA == 2)
+
+                    if (jumpA == 1)
                     {
-                   
-                        jumpA = 3;
-                       
+
+                        playerInput.y = jVelocity2;
+                        jumpT += Time.deltaTime;
+                        if (jumpT >= 0.4)
+                        {
+                            jumpA = 2;
+                        }
+
                     }
 
-                    if (jumpA == 3)
-                    { }
+                    
                 }
 
 
 
-                if (jumpA == 3 && !onGround)
-                {
+   
 
-                    playerInput.y = jVelocity2;
-                    jumpT += Time.deltaTime;
-                    if (jumpT >= 0.4)
+                if (jumpA == 2 && !onGround)
+                {
+                    jumpT2 += Time.deltaTime;
+                    jumpT = 0;
+                    if (Keyboard.current.spaceKey.isPressed)
+                    {
+
+                        playerInput.y += jVelocity3;
+                        
+                      
+
+
+                    }
+
+                    if (jumpT2 >= 0.2)
                     {
                         jumpA = 4;
                     }
 
 
 
-
-
-
                 }
+            }
 
                 if(jumpA == 4 && !onGround)
-                {
-                    jumpT = 0;
-                    if(Keyboard.current.spaceKey.isPressed)
-                    {
-                        
-                        playerInput.y += jVelocity3;
-                        jumpT2 += Time.deltaTime;
-                        if (jumpT2 >= 0.2)
-                        {
-                            jumpA = 5;
-                        }
-
-
-                    }
-
-
-                    
-                }
-
-                if(jumpA == 5 && !onGround)
                 {
                     playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
                     playerInput.y += gravity * Time.deltaTime;
                 }
 
-        
 
 
-                //else if (!isJumping && !onGround && jumpA == 3)
-                //{
-                //    playerInput.y += gravity * Time.deltaTime;
-
-                //}
-
-
-
-             
-
-                if (isDashing)
-                {
-                    playerInput.y = dashForce.y;
-                }
-
-
-
-                if (!isJumping && jumpA == 1)
+                if (!isJumping && jumpA == 0)
                     CT += Time.deltaTime;
                 if (CT < CTMax)
                 {
@@ -291,9 +265,9 @@ public class PlayerController : MonoBehaviour
                 {
 
                     playerInput.y = jVelocity;
-                    if (jumpA == 1)
+                    if (jumpA == 0)
                     {
-                        jumpA = 2;
+                        jumpA = 1;
                     }
 
 
@@ -303,7 +277,7 @@ public class PlayerController : MonoBehaviour
 
 
             }
-        }
+        
 
 
         if (onGround && playerInput.y < 0)
@@ -321,6 +295,7 @@ public class PlayerController : MonoBehaviour
         if (isDashing == true && dashTime < dashAmount)
         {
             rg2d.AddForce(dashForce, ForceMode2D.Impulse);
+            dashTime += Time.deltaTime;
             tr.emitting = true;
             dashA = 1;
             if (dashForce.y == 0)
@@ -333,7 +308,7 @@ public class PlayerController : MonoBehaviour
 
             
             
-            dashTime += Time.deltaTime;
+            
             
         }
 
@@ -362,10 +337,9 @@ public class PlayerController : MonoBehaviour
             jVelocity = 2 * apexHeight / apexTime;
 
 
-            if (jumpA == 0)
-            {
-                jumpA = 1;
-            }
+          
+                jumpA = 0;
+            
         }
 
         if(onGround)

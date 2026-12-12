@@ -251,7 +251,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d49560e9dd51f6147ad43ba731b05221, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  enemeyDirect: 50
+  enemeyDirect: 30
   enemyRB: {fileID: 81221476}
   groundCheckoffLeft: {x: -1.06, y: -0.43, z: 0}
   gcSizeLeft: {x: 1, y: 0.15}
