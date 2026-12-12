@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
 
+    //public ColliderDetection cd;
 
 
     public BoxCollider2D bc2d;
@@ -36,8 +37,6 @@ public class PlayerController : MonoBehaviour
     public Vector2 playerInput;
 
     public float jumpT;
-
-    public float jumpT2;
 
     public bool isWalking;
 
@@ -85,7 +84,7 @@ public class PlayerController : MonoBehaviour
 
     public bool jump3;
 
-    
+
 
 
 
@@ -96,9 +95,9 @@ public class PlayerController : MonoBehaviour
         bc2d.isTrigger = false;
 
         gravity = apexHeight * -2f / Mathf.Pow(apexTime, 2);
-        jVelocity = 2 * apexHeight / apexTime;
-        jVelocity2 = 2f * 2f / 1f;
-        jVelocity3 = 2f * 1.4f / 1.5f;
+        jVelocity = 17;
+        jVelocity2 = 12;
+        jVelocity3 = 9;
         termVel = -2 * jVelocity;
     }
 
@@ -144,32 +143,32 @@ public class PlayerController : MonoBehaviour
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
                 isJumping = true;
-               
+
 
             }
-   
-                    Debug.Log(isJumping);
 
-                    if (Keyboard.current.zKey.wasPressedThisFrame && dashA == 0)
-                    {
-                        isDashing = true;
-                    }
+            Debug.Log(isJumping);
 
-                    if (Keyboard.current.upArrowKey.isPressed)
-                    {
-                        dashForce.y = DF;
-
-                    }
-
-                    else if (Keyboard.current.downArrowKey.isPressed)
-                    {
-                        dashForce.y = -DF;
-
-                    }
-                }
+            if (Keyboard.current.zKey.wasPressedThisFrame && dashA == 0)
+            {
+                isDashing = true;
             }
-        
-    
+
+            if (Keyboard.current.upArrowKey.isPressed)
+            {
+                dashForce.y = DF;
+
+            }
+
+            else if (Keyboard.current.downArrowKey.isPressed)
+            {
+                dashForce.y = -DF;
+
+            }
+        }
+    }
+
+
 
 
 
@@ -182,80 +181,105 @@ public class PlayerController : MonoBehaviour
                 playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
                 playerInput.y += gravity * Time.deltaTime;
 
-                if (isJumping && jumpA < 4)
+                if (isJumping && !onGround && jumpA < 4)
                 {
 
-                    if (jumpA == 1)
+                    if (jumpA == 2)
                     {
 
-                        playerInput.y = jVelocity2;
-                        jumpT += Time.deltaTime;
-                        if (jumpT >= 0.4)
-                        {
-                            jumpA = 2;
-                        }
+                        jumpA = 3;
 
                     }
 
-                    
+
                 }
 
 
 
-   
 
-                if (jumpA == 2 && !onGround)
+
+
+
+
+
+
+
+                if (isJumping && !onGround && jumpA == 3)
                 {
-                    jumpT2 += Time.deltaTime;
-                    jumpT = 0;
-                    if (Keyboard.current.spaceKey.isPressed)
-                    {
-
-                        playerInput.y += jVelocity3;
-                        
-                      
-
-
-                    }
-
-                    if (jumpT2 >= 0.2)
+                    playerInput.y = jVelocity2;
+                    if (jumpA == 3)
                     {
                         jumpA = 4;
+                        isJumping = false;
                     }
 
 
 
-                }
-            }
 
-                if(jumpA == 4 && !onGround)
+
+                }
+
+                else if (!isJumping)
                 {
-                    playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
+                    playerInput.y += gravity * Time.deltaTime;
+
+                }
+
+
+
+                if (isJumping && !onGround && jumpA == 4)
+                {
+                    playerInput.y = jVelocity3;
+                    if (jumpA == 4)
+                    {
+                        jumpA = 5;
+                        isJumping = false;
+                    }
+
+
+
+
+
+                }
+
+                if (jumpA == 5)
+                {
                     playerInput.y += gravity * Time.deltaTime;
                 }
 
 
-
-                if (!isJumping && jumpA == 0)
-                    CT += Time.deltaTime;
-                if (CT < CTMax)
+                if (isDashing)
                 {
-                    if (isJumping && jumpA < 2)
-                    {
-                        playerInput.y = jVelocity;
-                      
-
-
-
-                    }
-
-                    else if (CT > CTMax)
-                    {
-                        playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
-                        playerInput.y += gravity * Time.deltaTime;
-                    }
-
+                    playerInput.y = dashForce.y;
                 }
+
+
+
+                //if (!isJumping && jumpA == 1)
+                //    CT += Time.deltaTime;
+                //if (CT < CTMax)
+                //{
+                //    if (isJumping && jumpA < 2)
+                //    {
+                //        if (jumpA == 1)
+                //        {
+                //            jumpA = 2;
+
+                //        }
+
+
+
+
+                //    }
+
+                //    else if (CT > CTMax)
+                //    {
+                //        playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
+                //        playerInput.y += gravity * Time.deltaTime;
+                //    }
+
+                //}
+                //}
 
             }
 
@@ -264,10 +288,11 @@ public class PlayerController : MonoBehaviour
                 if (isJumping)
                 {
 
-                    playerInput.y = jVelocity;
-                    if (jumpA == 0)
+                    playerInput.y += jVelocity;
+                    if (jumpA == 1)
                     {
-                        jumpA = 1;
+                        jumpA = 2;
+                        isJumping = false;
                     }
 
 
@@ -277,7 +302,7 @@ public class PlayerController : MonoBehaviour
 
 
             }
-        
+        }
 
 
         if (onGround && playerInput.y < 0)
@@ -290,38 +315,37 @@ public class PlayerController : MonoBehaviour
 
 
         }
-    
+
 
         if (isDashing == true && dashTime < dashAmount)
         {
             rg2d.AddForce(dashForce, ForceMode2D.Impulse);
-            dashTime += Time.deltaTime;
             tr.emitting = true;
             dashA = 1;
             if (dashForce.y == 0)
             {
                 rg2d.linearVelocityY = 0;
                 jVelocity = 0;
-                
+
                 pY = 0;
             }
 
-            
-            
-            
-            
+
+
+            dashTime += Time.deltaTime;
+
         }
 
-        else if(dashTime >= dashAmount)
+        else if (dashTime >= dashAmount)
         {
             tr.emitting = false;
             dashTime = 0;
             isDashing = false;
-            
+
 
         }
 
-        
+
 
         else
         {
@@ -333,22 +357,24 @@ public class PlayerController : MonoBehaviour
         if (isDashing == false && onGround)
         {
             dashA = 0;
-            
-            jVelocity = 2 * apexHeight / apexTime;
+            jVelocity = 17;
 
 
-          
-                jumpA = 0;
-            
+
+
+            if (jumpA == 0)
+            {
+                jumpA = 1;
+            }
         }
 
-        if(onGround)
+        if (onGround)
         {
             isJumping = false;
-            
+
         }
 
-        
+
 
     }
 
