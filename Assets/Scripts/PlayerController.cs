@@ -68,7 +68,7 @@ public class PlayerController : MonoBehaviour
 
     public bool isDashing;
 
-    public float dashAmount;
+    public float dashMax;
 
     public float dashTime;
 
@@ -78,11 +78,7 @@ public class PlayerController : MonoBehaviour
 
     public float jVelocity3;
 
-    public bool jump1;
-
-    public bool jump2;
-
-    public bool jump3;
+ 
 
 
 
@@ -195,15 +191,6 @@ public class PlayerController : MonoBehaviour
                 }
 
 
-
-
-
-
-
-
-
-
-
                 if (isJumping && !onGround && jumpA == 3)
                 {
                     playerInput.y = jVelocity2;
@@ -255,35 +242,31 @@ public class PlayerController : MonoBehaviour
 
 
 
-                //if (!isJumping && jumpA == 1)
-                //    CT += Time.deltaTime;
-                //if (CT < CTMax)
-                //{
-                //    if (isJumping && jumpA < 2)
-                //    {
-                //        if (jumpA == 1)
-                //        {
-                //            jumpA = 2;
-
-                //        }
+                if (!isJumping && jumpA == 1)
+                    CT += Time.deltaTime;
+                if (CT < CTMax)
+                {
+                    if (isJumping && jumpA < 2)
+                    {
+                        jumpA = 1;
 
 
 
 
-                //    }
+                    }
 
-                //    else if (CT > CTMax)
-                //    {
-                //        playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
-                //        playerInput.y += gravity * Time.deltaTime;
-                //    }
+                    else if (CT > CTMax)
+                    {
+                        playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
+                        playerInput.y += gravity * Time.deltaTime;
+                    }
 
-                //}
-                //}
-
+                }
             }
 
-            if (onGround && jumpA < 4)
+        }
+
+        if (onGround && jumpA < 4)
             {
                 if (isJumping)
                 {
@@ -302,7 +285,7 @@ public class PlayerController : MonoBehaviour
 
 
             }
-        }
+        
 
 
         if (onGround && playerInput.y < 0)
@@ -317,7 +300,7 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        if (isDashing == true && dashTime < dashAmount)
+        if (isDashing == true && dashTime < dashMax)
         {
             rg2d.AddForce(dashForce, ForceMode2D.Impulse);
             tr.emitting = true;
@@ -336,7 +319,7 @@ public class PlayerController : MonoBehaviour
 
         }
 
-        else if (dashTime >= dashAmount)
+        else if (dashTime >= dashMax)
         {
             tr.emitting = false;
             dashTime = 0;
