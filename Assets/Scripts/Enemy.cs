@@ -52,30 +52,33 @@ public class Enemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        //Makes sure all the collision checks happen each frame
         leftgroundCheck();
         leftwallCheck();
         rightgroundCheck();
         rightwallCheck();
-        
         playerCheck();
+
+        //If the player is going to fall off on the right side but not the left, change the enemies direction
         if(!onLeftGround && onRightGround)
         {
             enemeyDirect *= -1;
         }
 
-    if (!onRightGround && onLeftGround)
+        //If the player is going to fall off on the right side but not the left, change the enemies direction
+        if (!onRightGround && onLeftGround)
         {
             enemeyDirect *= -1;
         }
 
-
-
+        //If the enemy has hit the left or right wall, change its direction
 
         if (onLeftWall == true || onRightWall == true)
         {
             enemeyDirect *= -1;
         }
+
+        //If the player and enemy have collided and the player isn't on the ground, destroy the enemy 
 
         if (onStomp == true && pc.onGround == false)
         {
@@ -86,37 +89,46 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
+        //Moves the enemy horizontally in a specific direction
         enemyRB.linearVelocityX = enemeyDirect * Time.deltaTime;
     }
 
+    //Checks if the player is going to fall on its left side
     public void leftgroundCheck()
     {
         onLeftGround = Physics2D.OverlapBox(transform.position + groundCheckoffLeft, gcSizeLeft, 0, gcM);
     }
+
+    //Checks when the player has hit a wall on its left side
 
     public void leftwallCheck()
     {
         onLeftWall = Physics2D.OverlapBox(transform.position + wallCheckoffLeft, wcSizeLeft, 0, gcM);
     }
 
+    //Checks if the player is going to fall on its right side
+
     public void rightgroundCheck()
     {
         onRightGround = Physics2D.OverlapBox(transform.position + groundCheckoffRight, gcSizeRight, 0, gcM);
     }
+
+    //Checks when the player has hit a wall on its right side
+
 
     public void rightwallCheck()
     {
         onRightWall = Physics2D.OverlapBox(transform.position + wallCheckoffRight, wcSizeRight, 0, gcM);
     }
 
-
+    //Checks when the player is overlapping with the enemy 
 
     public void playerCheck()
     {
         onStomp = Physics2D.OverlapBox(transform.position + playerCheckoff, pcSize, 0, pM);
     }
 
-
+    //Draw the boxes used for collisions
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireCube(transform.position + groundCheckoffLeft, gcSizeLeft);
