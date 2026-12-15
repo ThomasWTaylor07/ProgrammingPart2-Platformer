@@ -78,7 +78,7 @@ public class PlayerController : MonoBehaviour
 
     public float jVelocity3;
 
- 
+
 
 
 
@@ -86,18 +86,17 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
-       //Sets the player's gravity scale, and movement speed in the X axis
+        //Sets the player's gravity scale, and movement speed in the X axis
         rg2d.gravityScale = 0;
         pXspeed = 4;
-        
+        bc2d.isTrigger = false;
         //Sets the player's gravity when falling and maximum fall speed
         gravity = apexHeight * -2f / Mathf.Pow(apexTime, 2);
-        termVel = -2 * jVelocity;
-        //Sets the velocity for the single, double and triple jump
         jVelocity = 3f * apexHeight / apexTime;
-        jVelocity2 = 2f * apexHeight / apexTime; 
-        jVelocity3 = 1.5f * apexHeight / apexTime; 
-        
+        jVelocity2 = 2f * apexHeight / apexTime;
+        jVelocity3 = 1.5f * apexHeight / apexTime;
+        termVel = -2 * jVelocity;
+        dashDirection = 2;
     }
 
     void Update()
@@ -105,7 +104,7 @@ public class PlayerController : MonoBehaviour
 
         //Checks whether the player is on the ground every frame
         groundCheck();
-        //If the player isn't dashing, let the move normally
+        //If the player isn't dashing, let them move normally
         if (isDashing == false)
         {
             //Moves the player to the left when the left arrow key is pressed, changing their animation and direction as well
@@ -124,7 +123,7 @@ public class PlayerController : MonoBehaviour
                 playerInput = new Vector2(pXspeed, pYspeed);
                 isWalking = true;
                 fd = FacingDirection.right;
-                //Add a dash force that sends the player to the right when dashing
+                // Add a dash force that sends the player to the right when dashing
                 dashForce.x = dashDirection;
 
 
@@ -140,7 +139,6 @@ public class PlayerController : MonoBehaviour
                 dashForce = new Vector2(0, 0);
             }
 
-
             //If the keyboard is being pressed, let the player jump
             if (Keyboard.current.spaceKey.wasPressedThisFrame)
             {
@@ -149,6 +147,7 @@ public class PlayerController : MonoBehaviour
 
             }
 
+            Debug.Log(isJumping);
             //If the player is pressing Z and has not used a dash, let them dash
             if (Keyboard.current.zKey.wasPressedThisFrame && dashA == 0)
             {
@@ -161,7 +160,6 @@ public class PlayerController : MonoBehaviour
                 dashForce.y = dashDirection;
 
             }
-
             //Add a dash force that sends the player down when dashing
             else if (Keyboard.current.downArrowKey.isPressed)
             {
@@ -177,14 +175,13 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-       // If the player isn't dashing or on the ground, let them fall
+        // If the player isn't dashing or on the ground, let them fall
         if (isDashing == false)
         {
             if (!onGround)
             {
                 playerInput.y = Mathf.Clamp(playerInput.y, termVel, playerInput.y);
                 playerInput.y += gravity * Time.deltaTime;
-
                 //Changes the jumpA value to start the double jump if the player isn't on the ground and jumping
                 if (isJumping && !onGround && jumpA < 4)
                 {
@@ -209,10 +206,6 @@ public class PlayerController : MonoBehaviour
                         isJumping = false;
                     }
 
-
-
-
-
                 }
 
                 //If the player doesn't jump after getting access to double jump, let them fall
@@ -223,8 +216,8 @@ public class PlayerController : MonoBehaviour
 
                 }
 
-
                 //If the player can triple jumping and is pressing the space bar, give them a new jump velocity and stop them from jumping again
+
                 if (isJumping && !onGround && jumpA == 4)
                 {
                     playerInput.y = jVelocity3;
@@ -246,6 +239,7 @@ public class PlayerController : MonoBehaviour
                 {
                     playerInput.y += gravity * Time.deltaTime;
                 }
+
 
 
 
@@ -279,36 +273,38 @@ public class PlayerController : MonoBehaviour
 
         //If the player is on the ground and can jump, let them jump by giving them jump velocity
         if (onGround && jumpA < 4)
+        {
+            if (isJumping)
             {
-                if (isJumping)
-                {
-
-                    playerInput.y += jVelocity;
+               
+                playerInput.y += jVelocity;
+                
                 //Give the player the ability to double jump
-                    if (jumpA == 1)
-                    {
-                        jumpA = 2;
-                        isJumping = false;
-                    }
-
-
-
+                if (jumpA == 1)
+                {
+                    jumpA = 2;
+                    isJumping = false;
                 }
 
 
 
             }
-        
+
+
+
+        }
+
 
         //If the player is on the ground ansd is not moving, reset all air based variables
         if (onGround && playerInput.y < 0)
         {
-            
             isJumping = false;
             playerInput.y = 0;
             jumpA = 0;
             CT = 0;
             jumpT = 0;
+
+
         }
 
         //If the player is dashing, add a force to their rigidbody, and make sure they can't dash again
@@ -335,7 +331,6 @@ public class PlayerController : MonoBehaviour
         }
 
         //If the timer has run out of time stop the dash from happening and reset dash time
-
         else if (dashTime >= dashMax)
         {
             tr.emitting = false;
@@ -358,7 +353,7 @@ public class PlayerController : MonoBehaviour
         if (isDashing == false && onGround)
         {
             dashA = 0;
-            jVelocity = 3 * apexHeight / apexTime; ;
+            jVelocity = 3f * apexHeight / apexTime;
 
 
 
@@ -395,7 +390,6 @@ public class PlayerController : MonoBehaviour
 
     }
 
-
     //Return a boolean used for the Dig Warrior's animator to know whether the player is on the ground
     public bool IsGrounded()
     {
@@ -404,7 +398,7 @@ public class PlayerController : MonoBehaviour
 
     }
     //Retruns an enum that is used to flip the Dig Warrior's sprite based on the direction it is moving in
-    public FacingDirection GetFacingDirection() 
+    public FacingDirection GetFacingDirection()
     {
         return fd;
     }
@@ -414,7 +408,6 @@ public class PlayerController : MonoBehaviour
     {
         onGround = Physics2D.OverlapBox(transform.position + Vector3.down * groundCheckoff, gcSize, 0, gcM);
     }
-
     //Draw the over lap box that is checking for ground collision
     private void OnDrawGizmos()
     {
